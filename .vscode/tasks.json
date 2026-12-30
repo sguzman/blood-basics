@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run current Blood package",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/blood_project.py",
+        "run",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check current Blood package",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/blood_project.py",
+        "check",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test current Blood package",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/blood_project.py",
+        "test",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint current Blood package",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/blood_project.py",
+        "lint",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build current Blood package",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/blood_project.py",
+        "build",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

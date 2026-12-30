@@ -1,0 +1,5 @@
+Package {
+    name: "gcd"
+    src: "src"
+    entry: "gcd.main"
+}

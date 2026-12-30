@@ -1,0 +1,7 @@
+result
+result-*
+.direnv/
+**/build/
+**/.blood/
+__pycache__/
+*.pyc

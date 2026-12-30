@@ -1,0 +1,18 @@
+namespace failures
+
+@derive(Copy)
+pub struct TooBig { n: u64 }
+
+pub fn double(n: u64) -> u64 fails { TooBig } {
+    if n > 100 { fail TooBig { n } } else { n * 2 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let result = double(150) catch { TooBig { n } => n }
+    std.sys.Stdio.write_out("$result\n")?
+}
+
+test "reports values outside the limit" {
+    assert double(5)? == 10
+    assert (double(150) catch { TooBig { n } => n }) == 150
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "vectors"
+    src: "src"
+    entry: "vectors.main"
+}

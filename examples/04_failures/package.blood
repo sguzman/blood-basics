@@ -1,0 +1,5 @@
+Package {
+    name: "failures"
+    src: "src"
+    entry: "failures.main"
+}

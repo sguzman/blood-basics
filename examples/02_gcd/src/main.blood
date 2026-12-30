@@ -1,0 +1,23 @@
+namespace gcd
+
+pub fn gcd(a: u64, b: u64) -> u64 {
+    let x = a
+    let y = b
+    while y != 0 {
+        let next = x % y
+        x = y
+        y = next
+    }
+    x
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let result = gcd(48, 18)
+    std.sys.Stdio.write_out("$result\n")?
+}
+
+test "euclidean algorithm" {
+    assert gcd(48, 18) == 6
+    assert gcd(0, 7) == 7
+    assert gcd(7, 0) == 7
+}
