@@ -1,0 +1,4 @@
+# Toolchain for the optional tack development shell.
+[inputs.toolpkgs]
+url = "github:NixOS/nixpkgs/release-26.11"
+type = "fetch"

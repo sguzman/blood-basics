@@ -16,6 +16,23 @@ python3 tools/blood_project.py test --all
 
 The shell supplies the pinned compiler, LLVM and Clang. The first invocation may download the compiler archive and build its Nix dependencies. Set `BLOOD_CPU=generic` if you need portable code generation.
 
+## Tack and rom trial
+
+From the root of **blood-basics**, start the optional Fish shell.
+
+```sh
+nix develop .#tack --command fish
+```
+
+Inside it, build the pinned Blood compiler with rom and run an example.
+
+```fish
+rom build .#blood -- --no-link
+python3 tools/blood_project.py run --file examples/01_hello/src/main.blood
+```
+
+The trial uses [tack](https://github.com/manic-systems/tack) for the tools in this shell. Its pins live in `.tack/pins.toml` and `.tack/pins.lock.json`. Run `tack look` to inspect upstream changes and `tack update` to update the trial lock. Review the diff before committing. The Blood compiler and default shell still use `flake.lock`. See `LICENSE.tack` for the resolver license.
+
 ## RSCode
 
 Once the Blood profile is available in [nix-pilot](https://github.com/sguzman/nix-pilot), open this directory with

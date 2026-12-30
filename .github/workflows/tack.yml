@@ -1,0 +1,17 @@
+name: Blood tack and rom
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check tack and Fish tools
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: nix develop --no-update-lock-file .#tack --command bash tools/check-tack.sh
+      - name: Build Blood with rom
+        run: nix develop --no-update-lock-file .#tack --command rom build .#blood -- --no-link
