@@ -35,7 +35,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.all:
-            root = Path(__file__).resolve().parents[1]
+            root = Path.cwd()
             packages = sorted(p.parent for p in (root / "examples").glob("*/package.blood"))
             if not packages:
                 raise ValueError("No example packages found")
@@ -48,7 +48,7 @@ def main() -> int:
             if args.action == "build":
                 output = package / "build" / "main"
                 output.parent.mkdir(exist_ok=True)
-                command += [entry_for(package), "--opt", "0", "-o", str(output)]
+                command += [entry_for(package), "--dev", "--symbols", "-o", str(output)]
             print(f"{package.name}: {' '.join(command)}", flush=True)
             subprocess.run(command, cwd=package, env=env, check=True)
         return 0

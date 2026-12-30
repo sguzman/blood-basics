@@ -13,3 +13,4 @@ jobs:
         run: |
           nix develop --no-update-lock-file --command python3 tools/blood_project.py check --all
           nix develop --no-update-lock-file --command python3 tools/blood_project.py test --all
+          nix develop --no-update-lock-file --command python3 tools/blood_project.py build --all
