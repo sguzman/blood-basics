@@ -4,84 +4,84 @@
     {
       "label": "Run current Blood package",
       "type": "process",
-      "command": "python3",
+      "command": "blood",
       "args": [
-        "${workspaceFolder}/tools/blood_project.py",
-        "run",
-        "--file",
-        "${file}"
+        "run"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${fileDirname}/.."
       },
+      "problemMatcher": [],
       "group": {
         "kind": "build",
         "isDefault": true
-      },
-      "problemMatcher": []
+      }
     },
     {
       "label": "Check current Blood package",
       "type": "process",
-      "command": "python3",
+      "command": "blood",
       "args": [
-        "${workspaceFolder}/tools/blood_project.py",
-        "check",
-        "--file",
-        "${file}"
+        "check"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${fileDirname}/.."
       },
       "problemMatcher": []
     },
     {
       "label": "Test current Blood package",
       "type": "process",
-      "command": "python3",
+      "command": "blood",
       "args": [
-        "${workspaceFolder}/tools/blood_project.py",
-        "test",
-        "--file",
-        "${file}"
+        "test"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${fileDirname}/.."
       },
+      "problemMatcher": [],
       "group": {
         "kind": "test",
         "isDefault": true
-      },
-      "problemMatcher": []
+      }
     },
     {
       "label": "Lint current Blood package",
       "type": "process",
-      "command": "python3",
+      "command": "blood",
       "args": [
-        "${workspaceFolder}/tools/blood_project.py",
-        "lint",
-        "--file",
-        "${file}"
+        "lint"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${fileDirname}/.."
       },
+      "problemMatcher": []
+    },
+    {
+      "label": "Prepare Blood build directory",
+      "type": "process",
+      "command": "mkdir",
+      "args": [
+        "-p",
+        "${fileDirname}/../build"
+      ],
       "problemMatcher": []
     },
     {
       "label": "Build current Blood package",
       "type": "process",
-      "command": "python3",
+      "command": "blood",
       "args": [
-        "${workspaceFolder}/tools/blood_project.py",
         "build",
-        "--file",
-        "${file}"
+        "--dev",
+        "--symbols",
+        "-o",
+        "${fileDirname}/../build/main"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${fileDirname}/.."
       },
+      "dependsOn": "Prepare Blood build directory",
       "problemMatcher": []
     }
   ]
